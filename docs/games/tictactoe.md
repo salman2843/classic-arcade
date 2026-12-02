@@ -1,7 +1,9 @@
 # Tic-Tac-Toe
 
-You are **X** and always move first. The opponent is a memoized minimax search,
-so a draw is the best available result. Wins, losses and draws are saved locally.
+You are **X** and always move first. The opponent uses a memoized minimax search
+with a friendly streak: its first reply is random, and it occasionally picks a
+random move later, so a careful player can win. Wins, losses and draws are saved
+locally.
 
 ![A diagonal win for X](../../screenshots/tictactoe.png)
 
@@ -44,8 +46,8 @@ A board is an immutable 9-tuple in row-major order:
 | Function | What it does |
 |---|---|
 | `position_value(board, player)` | Memoized **negamax**. Returns `+1` if the player to move can force a win, `0` for a draw, `-1` for a loss, assuming perfect play from both sides. |
-| `best_move(board, player)` | Tries every legal move, scores it as `-position_value(reply, opponent)`, and returns the maximum. Ties break **centre → corners → edges**, which looks more natural to humans. |
-| `choose_move(board, player, rng, difficulty)` | `easy` = random, `medium` = 35% random, `hard` = perfect. The scene always uses `best_move` (hard), but the difficulty hook is ready for a UI. |
+| `best_move(board, player, rng=None)` | Tries every legal move, scores it as `-position_value(reply, opponent)`, and returns the maximum. Ties break **centre → corners → edges**; passing `rng` shuffles equally good moves for variety. |
+| `choose_move(board, player, rng, difficulty)` | `easy` = random, `medium` = 35% random, `friendly` = random opening reply plus 25% random later, `hard` = perfect with shuffled ties. The scene uses **friendly**. |
 
 **Why it is fast.** There are only 5,478 distinct reachable positions. Caching
 `(board, player)` makes the entire tree effectively instant, even in WebAssembly.
@@ -61,7 +63,7 @@ the opponent's best score in the position you hand them.
 | `on_pointer(x, y)` | Ignore unless it is the human's turn and the round is live; map pixels to a cell; play X; hand the turn to O with a delay. |
 | `_cell_at(x, y)` | Pixel → index in `0..8`, or `None` outside the board. Uses the 720×720 logical coordinates supplied by `controls.js`. |
 | `_play(index, player)` | Apply the move, test for a line/draw, and on completion set `result`, store `win_line`, call `finish()` and `_record()`. |
-| `tick(dt)` | Counts down `AI_DELAY` (0.45 s), then asks `best_move` for O and plays it. |
+| `tick(dt)` | Counts down `AI_DELAY` (0.45 s), then asks `choose_move` for O and plays it. |
 | `_record(outcome)` | Increments the matching counter exactly once per round and saves it. |
 | `render(surface)` | Background, status line, panel, grid, win highlight, marks, score row, tap hint. |
 
@@ -69,7 +71,8 @@ Flow of one round:
 
 1. Human click → `_cell_at` → `_play(index, X)`.
 2. If nobody has won, `turn = O` and `ai_timer = 0.45`.
-3. Every frame, `tick` subtracts `dt`. At zero it calls `best_move(board, O)`.
+3. Every frame, `tick` subtracts `dt`. At zero it calls
+   `choose_move(board, O, rng, difficulty="friendly")`.
 4. `_play` detects the outcome, calls `finish()` (base class) and records it.
 5. The board stays visible with a pulsing **Tap to play again** hint. `R` also
    restarts immediately; a tap waits out the 0.55 s grace period inherited from
@@ -106,8 +109,11 @@ immutability, and illegal moves.
 - the first move is the centre or a corner;
 - the AI takes an immediate win instead of blocking;
 - the AI blocks a single immediate threat;
-- across 120 seeded games (AI as X and as O), the AI **never loses** to random;
+- across 120 seeded games (AI as X and as O), perfect play **never loses** to random;
 - AI vs AI is a draw;
+- equally good opening moves are shuffled when an `rng` is supplied;
+- friendly first replies vary;
+- a perfect player beats the friendly AI in some seeded games;
 - `choose_move` at easy difficulty still returns legal moves.
 
 `tests/test_scenes.py` plays a full round through the real scene: click, AI
@@ -115,9 +121,9 @@ delay, occupied-cell rejection, result recording, then restart.
 
 ## Extensions worth trying
 
-- **Difficulty selector** — three buttons on the game page calling
+- **Difficulty selector** — buttons on the game page calling
   `boot.press("...")`, or a control that calls a new `boot.set_difficulty`
-  function; `choose_move` already supports all three levels.
+  function; `choose_move` already supports easy, medium, friendly and hard.
 - **Alternate the starter** — keep a `starting_player` field in `reset()` so the
   AI opens every second round.
 - **Best-of series** — store a series score and reset only when one side reaches

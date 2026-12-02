@@ -16,7 +16,7 @@ from arcade import theme
 from arcade.actions import Action
 from arcade.scene import BaseScene
 
-from .ai import best_move
+from .ai import choose_move
 from .constants import (
     AI_DELAY,
     BOARD,
@@ -129,7 +129,7 @@ class TicTacToeScene(BaseScene):
         if self.ai_timer > 0:
             return
 
-        index = best_move(self.board, O)
+        index = choose_move(self.board, O, self.rng, difficulty="friendly")
         if index is None:
             return
         self._play(index, O)

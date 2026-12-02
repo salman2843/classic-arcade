@@ -76,7 +76,7 @@ worth slightly more.
 | `BreakoutScene.on_action(action)` | Steer, launch, or handle `HALT` from a key release. |
 | `BreakoutScene.on_pointer(x, y)` | Place the paddle at a tap and serve the ball. |
 | `BreakoutScene.tick(dt)` | Moves the paddle while the steering window is open, then `logic.step`. |
-| `BreakoutScene.render(surface)` | HUD, bricks, paddle, ball, launch hint, game-over card. |
+| `BreakoutScene.render(surface)` | HUD, bricks, paddle, ball, launch hint, game-over card with a retry button. |
 
 ### Held input
 

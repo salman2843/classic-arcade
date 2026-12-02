@@ -14,6 +14,7 @@ from .logic import (
     CENTER,
     CORNERS,
     DRAW,
+    EMPTY,
     Board,
     apply_move,
     legal_moves,
@@ -51,18 +52,28 @@ def _preference(index: int) -> int:
     return 0
 
 
-def best_move(board: Board, player: int) -> int | None:
-    """The highest-value move for ``player``, or None on a finished board."""
+def best_move(board: Board, player: int, rng: Random | None = None) -> int | None:
+    """The highest-value move for ``player``, or None on a finished board.
+
+    Passing ``rng`` shuffles equally good moves, which keeps a perfect player
+    from replaying the same opening every round. Without it the choice is
+    deterministic, so the tests can assert exact moves.
+    """
     moves = legal_moves(board)
     if not moves:
         return None
 
-    def score(index: int) -> tuple[int, int]:
+    scored = []
+    for index in moves:
         reply = apply_move(board, index, player)
         # position_value is from the opponent's point of view, so negate it.
-        return (-position_value(reply, other(player)), _preference(index))
+        scored.append((-position_value(reply, other(player)), _preference(index), index))
 
-    return max(moves, key=score)
+    best_value = max(value for value, _, _ in scored)
+    best = [index for value, _, index in scored if value == best_value]
+    if rng is not None:
+        return rng.choice(best)
+    return max(best, key=_preference)
 
 
 def choose_move(
@@ -73,9 +84,11 @@ def choose_move(
 ) -> int | None:
     """Pick a move, optionally blundering on purpose.
 
-    easy:   uniformly random.
-    medium: random 35% of the time, otherwise perfect.
-    hard:   perfect play (the default used by the scene).
+    easy:     uniformly random.
+    medium:   random 35% of the time, otherwise perfect.
+    friendly: a random opening reply and a 25% chance of a random move later,
+              so a careful player has a real chance to win.
+    hard:     perfect play, with equal moves shuffled when an ``rng`` is given.
     """
     rng = rng or Random()
     moves = legal_moves(board)
@@ -83,6 +96,10 @@ def choose_move(
         return None
     if difficulty == "easy":
         return rng.choice(moves)
+    if difficulty == "friendly":
+        # The AI is O, so "opening" means its first reply to the human's X.
+        if board.count(EMPTY) == 8 or rng.random() < 0.25:
+            return rng.choice(moves)
     if difficulty == "medium" and rng.random() < 0.35:
         return rng.choice(moves)
-    return best_move(board, player)
+    return best_move(board, player, rng)

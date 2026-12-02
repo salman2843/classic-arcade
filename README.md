@@ -7,7 +7,7 @@ database, no build step for the games.
 
 **Play it live:** https://salman2843.github.io/classic-arcade/
 
-- **Tic-Tac-Toe** — you are X against a minimax opponent that never blunders.
+- **Tic-Tac-Toe** — you are X against a cunning opponent with a playful streak.
   → https://salman2843.github.io/classic-arcade/tic-tac-toe/
 - **Snake** — eat, grow, and wrap through the walls to the other side.
   → https://salman2843.github.io/classic-arcade/snake/
@@ -104,7 +104,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-73 tests cover the rules, the minimax AI, Breakout physics, the input queue,
+76 tests cover the rules, the minimax AI, Breakout physics, the input queue,
 fixed-step timing, score persistence, and every draw call in all four scenes
 (headless SDL). The parked 2048 scene is still covered.
 

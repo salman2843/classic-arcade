@@ -83,3 +83,37 @@ def test_easy_difficulty_still_returns_legal_moves():
         move = choose_move(current, X, rng, difficulty="easy")
         assert move in legal_moves(current)
         current = apply_move(current, move, X)
+
+def test_perfect_opening_moves_are_shuffled_when_an_rng_is_given():
+    # X takes the centre; every corner is equally good for O.
+    current = apply_move(new_board(), 4, X)
+    replies = {best_move(current, O, Random(seed)) for seed in range(30)}
+    assert len(replies) > 1
+    assert replies <= {0, 2, 6, 8}
+
+
+def test_friendly_ai_varies_its_first_reply():
+    current = apply_move(new_board(), 4, X)
+    replies = {
+        choose_move(current, O, Random(seed), difficulty="friendly")
+        for seed in range(30)
+    }
+    assert len(replies) > 1
+
+
+def test_a_careful_player_can_beat_the_friendly_ai():
+    wins = 0
+    for seed in range(100):
+        rng = Random(seed)
+        current = new_board()
+        turn = X
+        while (outcome := winner(current)) is None:
+            if turn == X:
+                move = best_move(current, X)
+            else:
+                move = choose_move(current, O, rng, difficulty="friendly")
+            current = apply_move(current, move, turn)
+            turn = other(turn)
+        if outcome == X:
+            wins += 1
+    assert wins > 0

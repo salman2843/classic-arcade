@@ -164,17 +164,20 @@ class BreakoutScene(BaseScene):
 
         theme.text(surface, self.fonts, "GAME OVER", "h1", theme.CORAL, center=(cx, cy - 92))
         theme.text(surface, self.fonts, f"SCORE {self.state.score}", "h2", theme.TEXT, center=(cx, cy - 22))
-        theme.text(surface, self.fonts, f"BEST {self.best}", "body", theme.MUTED, center=(cx, cy + 26))
+        theme.text(surface, self.fonts, f"BEST {self.best}", "body", theme.MUTED, center=(cx, cy + 22))
         if self.new_best:
-            theme.text(surface, self.fonts, "NEW BEST", "small", theme.YELLOW, center=(cx, cy + 64))
+            theme.text(surface, self.fonts, "NEW BEST", "small", theme.YELLOW, center=(cx, cy + 58))
 
-        alpha = 120 + int(105 * (0.5 + 0.5 * math.sin(self.time * 4.0)))
+        retry = pygame.Rect(0, 0, 224, 58)
+        retry.center = (cx, cy + 122)
+        theme.panel(surface, retry, color=theme.MINT_DARK, border=theme.MINT, radius=14, width=2)
+        theme.text(surface, self.fonts, "RETRY", "h2", theme.WHITE, center=retry.center)
+
         theme.text(
             surface,
             self.fonts,
-            "Press R or tap to play again",
-            "small",
+            "click the button or press R",
+            "tiny",
             theme.MUTED,
-            center=(cx, cy + 124),
-            alpha=alpha,
+            center=(cx, retry.bottom + 24),
         )

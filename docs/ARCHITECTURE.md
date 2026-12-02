@@ -293,7 +293,7 @@ That is what makes these tests meaningful:
 |---|---|
 | `tests/test_snake_logic.py` | Movement, turn buffering, growth, wrapping in both axes, seam self-collision, tail-vacate rule, speed floor, seeded determinism. |
 | `tests/test_tictactoe_logic.py` | Board transitions, wins in every direction, draw detection. |
-| `tests/test_tictactoe_ai.py` | Perfect play draws from the empty board; the AI takes wins, blocks losses, and never loses in 120 games against random. |
+| `tests/test_tictactoe_ai.py` | Perfect play draws from the empty board; the AI takes wins, blocks losses, never loses in 120 perfect-vs-random games, has varied friendly openings, and lets a perfect player win some games. |
 | `tests/test_2048_logic.py` | Seeded openings, one-merge-per-pair, all four directions, spawn-only-on-change, dead-board detection. |
 | `tests/test_breakout_logic.py` | Wall/paddle/brick bounces, one-brick-per-hit scoring, life loss, game over, level clear and refill. |
 | `tests/test_scenes.py` | Every draw call and the real input pipeline, headless (`SDL_VIDEODRIVER=dummy`), including self-collision, both sides of a wrap, a Breakout serve, and a restart. |
