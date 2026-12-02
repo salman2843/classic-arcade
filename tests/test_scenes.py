@@ -7,6 +7,7 @@ behind a 12 MB download.
 """
 
 import os
+from dataclasses import replace
 
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
@@ -25,6 +26,8 @@ from games.snake.scene import build_scene as build_snake
 from games.snake.logic import RIGHT, SnakeState
 from games.twenty48 import logic as game2048
 from games.twenty48.scene import build_scene as build_2048
+from games.breakout import logic as breakout
+from games.breakout.scene import build_scene as build_breakout
 
 
 @pytest.fixture(scope="module")
@@ -171,3 +174,30 @@ def test_2048_slides_scores_and_restarts(screen, fonts):
     assert not scene.finished
     assert scene.state.score == 0
     assert len(scene.state.board) == 16
+
+def test_breakout_serves_scores_and_restarts(screen, fonts):
+    scene = build_breakout(screen, fonts, HighScores())
+    scene.draw(screen)
+
+    assert not scene.state.launched
+    scene.handle_action(Action.ACTION)
+    assert scene.state.launched
+
+    before = scene.state.paddle_x
+    scene.handle_action(Action.RIGHT)
+    scene.update(1 / 60)
+    scene.draw(screen)
+    assert scene.state.paddle_x > before
+
+    scene.state = replace(scene.state, score=321, over=True)
+    scene._end_round()
+    assert scene.finished
+    assert scene.best >= 321
+
+    scene.update(0.6)
+    scene.pointer_down(360, 360)
+    assert not scene.finished
+    assert not scene.state.launched
+    assert scene.state.score == 0
+    assert scene.state.lives > 0
+    scene.draw(screen)

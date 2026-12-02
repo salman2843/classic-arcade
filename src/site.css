@@ -359,27 +359,44 @@ main {
 
 /* ---------- touch controls ---------- */
 
-.touch { display: none; user-select: none; }
+/* Lives directly under the canvas on coarse pointers, so the controls are
+   reachable with a thumb instead of being buried in the side panel. */
+.touch {
+  display: none;
+  grid-column: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 2px 0 4px;
+  user-select: none;
+}
+
+.touch__pad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
 
 .dpad {
   display: grid;
-  grid-template-columns: repeat(3, 46px);
-  grid-template-rows: repeat(2, 46px);
-  gap: 6px;
-  justify-content: start;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(2, 56px);
+  gap: 8px;
+  justify-content: center;
 }
 .tbtn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 10px;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
   border: 1px solid var(--line);
   background: #101d33;
   color: var(--text);
   font-family: var(--mono);
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -389,12 +406,40 @@ main {
 .tbtn--down { grid-column: 2; grid-row: 2; }
 .tbtn--right { grid-column: 3; grid-row: 2; }
 
-.touch__actions { display: flex; gap: 6px; margin-top: 8px; }
-.touch__actions .tbtn { width: 52px; }
+.tbtn--wide { width: 76px; font-size: 1.2rem; }
+.tbtn--launch {
+  width: 120px;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Pause and restart are round controls, not movement, so they sit in their own
+   row behind a divider and are labelled instead of using single letters. */
+.touch__system {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  width: min(360px, 100%);
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.tbtn--system {
+  width: auto;
+  min-width: 108px;
+  height: 44px;
+  padding: 0 18px;
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  color: var(--muted);
+  background: #0d1729;
+}
 
 @media (pointer: coarse) {
   body[data-game="snake"] .touch,
-  body[data-game="twenty48"] .touch { display: block; }
+  body[data-game="breakout"] .touch,
+  body[data-game="twenty48"] .touch { display: flex; }
 }
 
 /* ---------- footer ---------- */
@@ -430,14 +475,13 @@ main {
 @media (max-width: 860px) {
   .play__body { grid-template-columns: minmax(0, 1fr); }
   .play__side {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 14px 20px;
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
-  .play__side h3 { grid-column: 1 / -1; margin-bottom: 0; }
+  .play__side h3 { margin-bottom: 0; }
   .keymap { margin-bottom: 0; }
-  .play__side .tiny { grid-column: 1 / -1; margin-top: 0; }
+  .play__side .tiny { margin-top: 0; }
 }
 
 @media (max-width: 560px) {
@@ -449,6 +493,10 @@ main {
 
 @media (max-width: 390px) {
   .topbar--play .brand { display: none; }
+  .touch__pad { gap: 8px; }
+  .tbtn--wide { width: 66px; }
+  .tbtn--launch { width: 104px; }
+  .tbtn--system { min-width: 96px; padding: 0 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -10,7 +10,7 @@ file is the map of what runs where and what each main function does.
 | `/` | `index.html` | Landing page: hero and three game cards. No runtime download. |
 | `/snake/` | `snake/index.html` | Standalone Snake page. |
 | `/tic-tac-toe/` | `tic-tac-toe/index.html` | Standalone Tic-Tac-Toe page. |
-| `/2048/` | `2048/index.html` | Standalone 2048 page (Python module `games/twenty48`). |
+| `/breakout/` | `breakout/index.html` | Standalone Breakout page. |
 
 The pages are plain static files, not a single-page app. A card is a normal
 link, the browser back button works, and each game page has an “All games” link
@@ -19,11 +19,16 @@ back to `/`.
 Each game page boots the Python runtime on load and shows a progress overlay
 until the first frame is ready. The landing page never loads Python.
 
+`2048/` and `python/games/twenty48/` are deliberately **parked**: the code and
+tests stay in the repo, but `_config.yml` excludes the page, `manifest.json` does
+not ship the modules, and there is no card. Re-enabling it means restoring those
+three things.
+
 ## The layers
 
 | Layer | Files | Runs where |
 |---|---|---|
-| Page shell (HTML/CSS) | `index.html`, `snake/index.html`, `tic-tac-toe/index.html`, `2048/index.html`, `src/site.css` | Browser DOM |
+| Page shell (HTML/CSS) | `index.html`, `snake/index.html`, `tic-tac-toe/index.html`, `breakout/index.html`, `src/site.css` | Browser DOM |
 | Loader and frame driver | `src/loader.js`, `src/game.js` | Browser JS |
 | Home page setup | `src/home.js` | Browser JS |
 | Input | `src/controls.js` | Browser JS |
@@ -175,6 +180,11 @@ us call `preventDefault()` (so arrows don't scroll the page), handle touch
 buttons through the identical path, and avoid focus quirks. `pygame.event.pump()`
 is still called each frame to keep SDL's window/event machinery healthy.
 
+Held directions are special: `controls.js` repeats them every 60 ms while a key
+or button is down and sends `halt` when the last one is released. Snake ignores
+the duplicate turns and the halt; Breakout uses them for smooth paddle movement
+that stops the moment the player lets go.
+
 Escape is special: `game.js` intercepts it and navigates home instead of sending
 it to Python.
 
@@ -185,9 +195,10 @@ Two clocks are in play:
 - **Render clock** — `requestAnimationFrame`, typically 60–144 Hz. Drives
   animation, the food pulse and status text.
 - **Simulation clock** — a fixed interval per game. Snake uses
-  `max(0.065, 0.135 - 0.0005 × score)` seconds per grid move. Tic-Tac-Toe and
-  2048 are turn-based: the AI delay (0.45 s) and player input are the only
-  things that advance them, so they do not use `FixedStep` at all.
+  `max(0.065, 0.135 - 0.0005 × score)` seconds per grid move. Tic-Tac-Toe is
+  turn-based: the 0.45 s AI delay and player input are the only things that
+  advance it. Breakout integrates the ball every rendered frame with `dt` capped
+  at 0.05 s, and uses neither `FixedStep` nor a tick clock.
 
 `FixedStep.advance` accumulates real `dt` (capped at 0.25 s), subtracts whole
 intervals (at most 8 per frame), and returns the tick count. The leftover time is
@@ -244,6 +255,30 @@ adds the merge points, spawns exactly one tile, and recomputes `over` with
 `can_move`. The scene only maps actions to directions; all the interesting
 behaviour is testable under plain CPython.
 
+## Breakout: sub-stepped ball
+
+`logic.step(state, dt, rng)` integrates the ball in slices of at most
+`BALL_RADIUS × 0.8` pixels of travel (and at most 8 slices), so a slow frame
+cannot tunnel the ball through a brick or the paddle.
+
+Collision resolution, in order:
+
+1. **Walls** — clamp x/y to the playfield and flip the matching velocity.
+2. **Paddle** — only while descending. The hit offset from the paddle centre is
+   mapped to an angle of up to 60°, and every hit adds a little speed up to
+   `BALL_MAX_SPEED`.
+3. **Bricks** — circle-vs-rect overlap. The bounce axis comes from the previous
+   position when it was outside the brick, otherwise from the smaller overlap.
+   One brick per slice; the ball is nudged to the brick surface before bouncing.
+4. **Floor** — falling below the canvas costs a life and reattaches the ball.
+   The last life sets `over = True`.
+5. **Clear** — no bricks left bumps the level, refills the wall, adds
+   `LEVEL_BONUS × level`, and reattaches the ball.
+
+The scene keeps only presentation state: a short steering window
+(`STEER_WINDOW`), the best score, and the new-best flag. `Action.HALT` clears the
+window the instant a held direction is released.
+
 ## Determinism and tests
 
 Every rule module takes its randomness as an argument:
@@ -260,7 +295,8 @@ That is what makes these tests meaningful:
 | `tests/test_tictactoe_logic.py` | Board transitions, wins in every direction, draw detection. |
 | `tests/test_tictactoe_ai.py` | Perfect play draws from the empty board; the AI takes wins, blocks losses, and never loses in 120 games against random. |
 | `tests/test_2048_logic.py` | Seeded openings, one-merge-per-pair, all four directions, spawn-only-on-change, dead-board detection. |
-| `tests/test_scenes.py` | Every draw call and the real input pipeline, headless (`SDL_VIDEODRIVER=dummy`), including self-collision, both sides of a wrap, and a 2048 restart. |
+| `tests/test_breakout_logic.py` | Wall/paddle/brick bounces, one-brick-per-hit scoring, life loss, game over, level clear and refill. |
+| `tests/test_scenes.py` | Every draw call and the real input pipeline, headless (`SDL_VIDEODRIVER=dummy`), including self-collision, both sides of a wrap, a Breakout serve, and a restart. |
 | `tests/test_engine.py` | Queue bounds, fixed-step math, score persistence. |
 
 Run them with:
@@ -293,8 +329,8 @@ one is serving:
 
 - **Branch build (currently live).** With Pages set to “Deploy from a branch”,
   GitHub runs Jekyll over `main` and serves the result. `_config.yml` excludes
-  `docs/`, `screenshots/`, `tests/`, `tools/`, the README and dev requirements,
-  so only the runtime files are published.
+  `docs/`, `screenshots/`, `tests/`, `tools/`, the parked `2048/` page, the
+  README and dev requirements, so only the runtime files are published.
 - **Actions artifact.** `.github/workflows/deploy.yml` installs dev
   dependencies, runs `pytest` (a failing test blocks the deploy), stages the
   runtime files into `_site/`, and uploads that folder as the Pages artifact.
@@ -330,7 +366,7 @@ Notes:
 | Change deployed but behaviour is old | Bump `manifest.json` → `version`, hard-reload once. |
 | “The game stopped” overlay with a traceback | A Python exception escaped a frame; the overlay prints the traceback. The loop stops instead of freezing the tab. |
 | Page feels frozen while a game loads | Expected on first boot (runtime download). Progress is shown in the overlay. |
-| Touch D-pad missing | It only appears for Snake and 2048 on coarse pointers; desktop uses the keyboard. |
+| Touch controls missing | They only appear for Snake, Breakout and the parked 2048 page on coarse pointers; desktop uses the keyboard. |
 | No sound | Not implemented yet; initialize `pygame.mixer` after a user gesture when adding it. |
 
 ## Known limits

@@ -15,3 +15,4 @@ class Action(str, Enum):
     ACTION = "action"  # space/enter: confirm, or play again
     PAUSE = "pause"
     RESTART = "restart"
+    HALT = "halt"  # a held direction was released (paddle-style games)

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Play Breakout. Keep the ball alive and clear every brick." />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Breakout — Arcade / Classic</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1120'/%3E%3Crect x='6' y='9' width='6' height='3' rx='1' fill='%23fb7185'/%3E%3Crect x='13' y='9' width='6' height='3' rx='1' fill='%23facc15'/%3E%3Crect x='20' y='9' width='6' height='3' rx='1' fill='%2334d399'/%3E%3Crect x='11' y='22' width='10' height='3' rx='1' fill='%2338bdf8'/%3E%3Ccircle cx='16' cy='18' r='2' fill='%23e6edf7'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../src/site.css" />
+</head>
+<body data-game="breakout">
+  <header class="topbar topbar--play">
+    <a class="back" href="../">&larr; All games</a>
+    <a class="brand" href="../" aria-label="Arcade Classic home">
+      <span class="brand__mark" aria-hidden="true"></span>
+      ARCADE<span class="brand__slash">/</span>CLASSIC
+    </a>
+  </header>
+
+  <main class="play">
+    <div class="play__intro">
+      <h1>Breakout</h1>
+      <p class="muted">Keep the ball alive and clear every brick. It gets faster.</p>
+    </div>
+
+    <div class="play__body">
+      <div class="canvas-wrap">
+        <div class="canvas-box">
+          <canvas id="canvas" class="play-canvas" width="720" height="720" tabindex="0"
+                  aria-label="Breakout game board"></canvas>
+
+          <div id="boot-overlay" class="overlay" aria-live="polite">
+            <div class="overlay__card">
+              <p class="overlay__title" id="boot-status">Loading game&hellip;</p>
+              <div class="bar"><div id="boot-bar" class="bar__fill"></div></div>
+              <p class="tiny muted">First time takes a few seconds, then it starts instantly.</p>
+            </div>
+          </div>
+
+          <div id="error-overlay" class="overlay overlay--error" hidden>
+            <div class="overlay__card">
+              <p class="overlay__title">The game stopped.</p>
+              <pre id="error-text" class="error-text"></pre>
+              <button class="btn btn--small" type="button" onclick="location.reload()">Reload</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="touch-controls" class="touch">
+        <div class="touch__pad">
+          <button class="tbtn tbtn--wide" data-action="left" aria-label="Move left">&#9664;</button>
+          <button class="tbtn tbtn--launch" data-action="action" aria-label="Launch ball">Launch</button>
+          <button class="tbtn tbtn--wide" data-action="right" aria-label="Move right">&#9654;</button>
+        </div>
+        <div class="touch__system">
+          <button class="tbtn tbtn--system" data-action="pause">Pause</button>
+          <button class="tbtn tbtn--system" data-action="restart">Restart</button>
+        </div>
+      </div>
+
+      <aside class="play__side">
+        <h3>How to play</h3>
+        <div class="keymap">
+          <div><kbd>Arrows / A D</kbd><span>Move</span></div>
+          <div><kbd>Space</kbd><span>Launch</span></div>
+          <div><kbd>P</kbd><span>Pause</span></div>
+          <div><kbd>R</kbd><span>Restart</span></div>
+          <div><kbd>Esc</kbd><span>Back</span></div>
+        </div>
+
+        <p class="tiny muted">Best score saved in this browser.</p>
+      </aside>
+    </div>
+  </main>
+
+  <noscript>
+    <p class="noscript">This game needs JavaScript enabled.</p>
+  </noscript>
+
+  <script type="module" src="../src/game.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "version": "4",
+  "version": "5",
   "files": [
     "python/boot.py",
     "python/arcade/actions.py",
@@ -16,8 +16,8 @@
     "python/games/tictactoe/logic.py",
     "python/games/tictactoe/ai.py",
     "python/games/tictactoe/scene.py",
-    "python/games/twenty48/constants.py",
-    "python/games/twenty48/logic.py",
-    "python/games/twenty48/scene.py"
+    "python/games/breakout/constants.py",
+    "python/games/breakout/logic.py",
+    "python/games/breakout/scene.py"
   ]
 }

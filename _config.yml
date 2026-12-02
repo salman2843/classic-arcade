@@ -11,6 +11,7 @@ exclude:
   - screenshots
   - tests
   - tools
+  - 2048
   - README.md
   - requirements-dev.txt
   - .github

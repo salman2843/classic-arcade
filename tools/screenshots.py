@@ -2,8 +2,9 @@
 
     python tools/screenshots.py
 
-Writes screenshots/snake.png, screenshots/tictactoe.png and screenshots/2048.png.
-The scenes are real, only the state is curated so the boards do not look empty.
+Writes screenshots/snake.png, screenshots/tictactoe.png, screenshots/breakout.png
+and screenshots/2048.png. The scenes are real, only the state is curated so the
+boards do not look empty.
 """
 
 from __future__ import annotations
@@ -29,6 +30,9 @@ from games.tictactoe import logic as ttt  # noqa: E402
 from games.tictactoe.scene import build_scene as build_ttt  # noqa: E402
 from games.twenty48 import logic as game2048  # noqa: E402
 from games.twenty48.scene import build_scene as build_2048  # noqa: E402
+from games.breakout import logic as breakout  # noqa: E402
+from games.breakout.constants import COLS as BREAKOUT_COLS, ROWS as BREAKOUT_ROWS  # noqa: E402
+from games.breakout.scene import build_scene as build_breakout  # noqa: E402
 
 
 def tictactoe_shot(fonts: Fonts) -> pygame.Surface:
@@ -47,6 +51,32 @@ def tictactoe_shot(fonts: Fonts) -> pygame.Surface:
     scene.finished = True
     scene._finished_at = scene.time
     scene.time = 0.42  # part-way through the pulsing hint
+
+    scene.draw(surface)
+    return surface
+
+
+def breakout_shot(fonts: Fonts) -> pygame.Surface:
+    surface = pygame.Surface((720, 720))
+    scene = build_breakout(surface, fonts, HighScores())
+
+    bricks = [True] * (BREAKOUT_COLS * BREAKOUT_ROWS)
+    for index in (0, 1, 2, 9, 10, 11, 18, 20, 27, 36, 44, 45):
+        bricks[index] = False
+
+    scene.state = breakout.State(
+        ball=(452.0, 336.0),
+        velocity=(215.0, -255.0),
+        paddle_x=430.0,
+        bricks=tuple(bricks),
+        score=1840,
+        lives=2,
+        level=3,
+        launched=True,
+        ticks=58,
+    )
+    scene.best = 4120
+    scene.time = 0.35
 
     scene.draw(surface)
     return surface
@@ -107,10 +137,12 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     pygame.image.save(tictactoe_shot(fonts), OUT / "tictactoe.png")
     pygame.image.save(snake_shot(fonts), OUT / "snake.png")
+    pygame.image.save(breakout_shot(fonts), OUT / "breakout.png")
     pygame.image.save(game2048_shot(fonts), OUT / "2048.png")
     pygame.display.quit()
     print(f"wrote {OUT / 'tictactoe.png'}")
     print(f"wrote {OUT / 'snake.png'}")
+    print(f"wrote {OUT / 'breakout.png'}")
     print(f"wrote {OUT / '2048.png'}")
 
 
