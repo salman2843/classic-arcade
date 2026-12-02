@@ -12,6 +12,7 @@ exclude:
   - tests
   - tools
   - 2048
+  - python/games/twenty48
   - README.md
   - requirements-dev.txt
   - .github

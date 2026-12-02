@@ -329,8 +329,9 @@ one is serving:
 
 - **Branch build (currently live).** With Pages set to “Deploy from a branch”,
   GitHub runs Jekyll over `main` and serves the result. `_config.yml` excludes
-  `docs/`, `screenshots/`, `tests/`, `tools/`, the parked `2048/` page, the
-  README and dev requirements, so only the runtime files are published.
+  `docs/`, `screenshots/`, `tests/`, `tools/`, the parked `2048/` page and its
+  Python package, the README and dev requirements, so only the runtime files are
+  published.
 - **Actions artifact.** `.github/workflows/deploy.yml` installs dev
   dependencies, runs `pytest` (a failing test blocks the deploy), stages the
   runtime files into `_site/`, and uploads that folder as the Pages artifact.

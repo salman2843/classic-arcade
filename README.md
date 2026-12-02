@@ -142,9 +142,9 @@ files are read directly in the repo.
 
 GitHub may serve this repository from a **branch build** (“Deploy from a
 branch”) instead of the artifact. In that case Jekyll reads `_config.yml`, which
-applies the same exclusions (including the parked `2048/` page). The Python
-packages are implicit namespace packages — no `__init__.py` — because Jekyll
-drops underscore-prefixed files.
+applies the same exclusions (the parked `2048/` page and its Python package). The
+Python packages are implicit namespace packages — no `__init__.py` — because
+Jekyll drops underscore-prefixed files.
 
 ### One-time repository setup
 
