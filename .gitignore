@@ -17,3 +17,6 @@ Thumbs.db
 
 # Local Pyodide experiments
 pyodide/
+
+# Local design notes and tooling state
+.taste-skill/

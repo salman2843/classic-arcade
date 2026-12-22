@@ -4,23 +4,31 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Play Breakout. Keep the ball alive and clear every brick." />
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="theme-color" content="#0b101c" />
   <title>Breakout — Arcade / Classic</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1120'/%3E%3Crect x='6' y='9' width='6' height='3' rx='1' fill='%23fb7185'/%3E%3Crect x='13' y='9' width='6' height='3' rx='1' fill='%23facc15'/%3E%3Crect x='20' y='9' width='6' height='3' rx='1' fill='%2334d399'/%3E%3Crect x='11' y='22' width='10' height='3' rx='1' fill='%2338bdf8'/%3E%3Ccircle cx='16' cy='18' r='2' fill='%23e6edf7'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="../src/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@80..120,500..700&family=Onest:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" />
   <link rel="stylesheet" href="../src/site.css" />
 </head>
 <body data-game="breakout">
   <header class="topbar topbar--play">
-    <a class="back" href="../">&larr; All games</a>
-    <a class="brand" href="../" aria-label="Arcade Classic home">
-      <span class="brand__mark" aria-hidden="true"></span>
-      ARCADE<span class="brand__slash">/</span>CLASSIC
-    </a>
+    <div class="wrap topbar__inner">
+      <a class="back-link" href="../"><span class="back-link__arrow" aria-hidden="true">&larr;</span> All games</a>
+      <a class="brand" href="../" aria-label="Arcade Classic home">
+        <img class="brand__logo" src="../src/logo-mark.png" alt="" width="42" height="42" />
+        <span class="brand__name">ARCADE<span class="brand__slash">/</span>CLASSIC</span>
+      </a>
+    </div>
   </header>
 
   <main class="play">
     <div class="play__intro">
-      <h1>Breakout</h1>
+      <div class="play__heading">
+        <h1>Breakout</h1>
+        <span class="game-tag" style="--dot: var(--cyan)">Arcade</span>
+      </div>
       <p class="muted">Keep the ball alive and clear every brick. It gets faster.</p>
     </div>
 
@@ -61,16 +69,26 @@
       </div>
 
       <aside class="play__side">
-        <h3>How to play</h3>
-        <div class="keymap">
-          <div><kbd>Arrows / A D</kbd><span>Move</span></div>
-          <div><kbd>Space</kbd><span>Launch</span></div>
-          <div><kbd>P</kbd><span>Pause</span></div>
-          <div><kbd>R</kbd><span>Restart</span></div>
-          <div><kbd>Esc</kbd><span>Back</span></div>
+        <div class="panel">
+          <h2 class="panel__title">How to play</h2>
+          <div class="keymap">
+            <div><kbd>Arrows / A D</kbd><span>Move</span></div>
+            <div><kbd>Space</kbd><span>Launch</span></div>
+            <div><kbd>P</kbd><span>Pause</span></div>
+            <div><kbd>R</kbd><span>Restart</span></div>
+            <div><kbd>Esc</kbd><span>Back</span></div>
+          </div>
+          <p class="panel__note">Best score saved in this browser.</p>
         </div>
 
-        <p class="tiny muted">Best score saved in this browser.</p>
+        <div class="panel">
+          <h2 class="panel__title">More games</h2>
+          <ul class="more-games">
+            <li><a href="../tic-tac-toe/"><span class="more-games__dot" style="--dot: var(--coral)"></span>Tic-Tac-Toe<span class="more-games__arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="../snake/"><span class="more-games__dot" style="--dot: var(--green)"></span>Snake<span class="more-games__arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="../block-drop/"><span class="more-games__dot" style="--dot: var(--amber)"></span>Block Drop<span class="more-games__arrow" aria-hidden="true">&rarr;</span></a></li>
+          </ul>
+        </div>
       </aside>
     </div>
   </main>

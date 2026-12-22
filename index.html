@@ -3,174 +3,200 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Play Tic-Tac-Toe against a sharp AI, Snake with wrap-around walls, Breakout, and Block Drop. Four classics, free in your browser." />
-  <meta name="theme-color" content="#0b1120" />
-  <title>Arcade / Classic — Play Tic-Tac-Toe, Snake, Breakout and Block Drop</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1120'/%3E%3Crect x='7' y='9' width='5' height='5' rx='1' fill='%2334d399'/%3E%3Crect x='14' y='9' width='5' height='5' rx='1' fill='%2334d399'/%3E%3Crect x='14' y='16' width='5' height='5' rx='1' fill='%2334d399'/%3E%3Crect x='21' y='16' width='5' height='5' rx='1' fill='%23fb7185'/%3E%3C/svg%3E" />
+  <meta name="description" content="Play Tic-Tac-Toe against a beatable AI, wrap-around Snake, Breakout, and Block Drop. Four classics, free in your browser." />
+  <meta name="theme-color" content="#0b101c" />
+  <title>Arcade / Classic — Four classics, free in your browser</title>
+  <link rel="icon" type="image/png" href="./src/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@80..120,500..700&family=Onest:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" />
   <link rel="stylesheet" href="./src/site.css" />
 </head>
 <body>
+  <a class="skip-link" href="#games">Skip to the games</a>
+
   <header class="topbar">
-    <a class="brand" href="./" aria-label="Arcade Classic home">
-      <span class="brand__mark" aria-hidden="true"></span>
-      ARCADE<span class="brand__slash">/</span>CLASSIC
-    </a>
-    <nav class="topbar__nav">
-      <a href="#games">Games</a>
-      <a class="is-muted" href="#" data-repo-link>GitHub</a>
-    </nav>
+    <div class="wrap topbar__inner">
+      <a class="brand" href="./" aria-label="Arcade Classic home">
+        <img class="brand__logo" src="./src/logo-mark.png" alt="" width="42" height="42" />
+        <span class="brand__name">ARCADE<span class="brand__slash">/</span>CLASSIC</span>
+      </a>
+      <nav class="topbar__nav" aria-label="Main">
+        <a class="nav-link" href="#games">Games</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#" data-repo-link>GitHub</a>
+        <a class="btn btn--primary btn--nav" href="#games">Start playing</a>
+      </nav>
+    </div>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <p class="eyebrow">Four classics, ready to play</p>
-      <h1>Take a break.<br /><em>Play a classic.</em></h1>
-      <p class="lede">
-        Tic-Tac-Toe against a cunning opponent with a playful streak, Snake with
-        wrap-around walls, Breakout for a quick reflex test, and Block Drop when
-        you want to think a few moves ahead. No installs, no sign-ups — pick one
-        and jump in.
-      </p>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">
+            <span class="eyebrow__dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            Four classics, free to play
+          </p>
+          <h1 id="hero-title">Pick a game. <span class="hero__accent">Play a round.</span></h1>
+          <p class="hero__lead">
+            Tic-Tac-Toe against a beatable AI, wrap-around Snake, brick-clearing
+            Breakout, and line-clearing Block Drop. Open a page and play. Nothing
+            to install, nothing to sign up for.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="#games">
+              Browse the games <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="btn btn--secondary btn--lg" href="./snake/">Play Snake</a>
+          </div>
+          <ul class="hero__facts">
+            <li>4 games</li>
+            <li>Keyboard and touch</li>
+            <li>Scores saved locally</li>
+          </ul>
+        </div>
+
+        <div class="hero__stage" aria-hidden="true">
+          <span class="tetro tetro--coral"></span>
+          <span class="tetro tetro--cyan"></span>
+          <span class="tetro tetro--amber"></span>
+          <div class="hero__tile">
+            <img src="./src/logo-mark.png" alt="" width="512" height="512" />
+          </div>
+          <div class="hero__note">
+            <span class="hero__note-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <div>
+              <p class="hero__note-title">Plays on your phone</p>
+              <p class="hero__note-text">Big on-screen buttons on every game.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="games" class="games" aria-label="Games">
-      <a class="card" href="./tic-tac-toe/">
-        <div class="card__thumb">
-          <svg viewBox="0 0 160 100" role="img" aria-label="Tic-Tac-Toe preview">
-            <rect width="160" height="100" rx="10" fill="#0b1120" />
-            <g stroke="#334155" stroke-width="2" stroke-linecap="round">
-              <line x1="66" y1="18" x2="66" y2="82" />
-              <line x1="94" y1="18" x2="94" y2="82" />
-              <line x1="40" y1="38" x2="120" y2="38" />
-              <line x1="40" y1="62" x2="120" y2="62" />
-            </g>
-            <g stroke="#fb7185" stroke-width="4" stroke-linecap="round">
-              <line x1="46" y1="24" x2="60" y2="34" />
-              <line x1="60" y1="24" x2="46" y2="34" />
-            </g>
-            <circle cx="107" cy="50" r="8" fill="none" stroke="#38bdf8" stroke-width="4" />
-            <g stroke="#fb7185" stroke-width="4" stroke-linecap="round">
-              <line x1="74" y1="68" x2="86" y2="78" />
-              <line x1="86" y1="68" x2="74" y2="78" />
-            </g>
-          </svg>
-        </div>
-        <div class="card__body">
-          <div class="card__head">
-            <h2>Tic-Tac-Toe</h2>
-            <span class="pill">vs AI</span>
-          </div>
-          <p>You are X. The AI plays O with a playful streak, so a win is within reach. Your record is saved in this browser.</p>
-          <span class="btn">Play Tic-Tac-Toe</span>
-        </div>
-      </a>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__group">
+          <span>Tic-Tac-Toe</span><i></i><span>Snake</span><i></i><span>Breakout</span><i></i><span>Block Drop</span><i></i>
+          <span>No installs</span><i></i><span>Free to play</span><i></i>
+        </span>
+        <span class="marquee__group">
+          <span>Tic-Tac-Toe</span><i></i><span>Snake</span><i></i><span>Breakout</span><i></i><span>Block Drop</span><i></i>
+          <span>No installs</span><i></i><span>Free to play</span><i></i>
+        </span>
+      </div>
+    </div>
 
-      <a class="card" href="./snake/">
-        <div class="card__thumb">
-          <svg viewBox="0 0 160 100" role="img" aria-label="Snake preview">
-            <rect width="160" height="100" rx="10" fill="#0b1120" />
-            <g fill="#1e293b">
-              <rect x="18" y="18" width="6" height="6" rx="1" />
-              <rect x="34" y="18" width="6" height="6" rx="1" />
-              <rect x="50" y="18" width="6" height="6" rx="1" />
-              <rect x="98" y="72" width="6" height="6" rx="1" />
-              <rect x="114" y="72" width="6" height="6" rx="1" />
-            </g>
-            <g fill="#34d399">
-              <rect x="34" y="42" width="16" height="16" rx="4" />
-              <rect x="50" y="42" width="16" height="16" rx="4" />
-              <rect x="66" y="42" width="16" height="16" rx="4" />
-              <rect x="66" y="26" width="16" height="16" rx="4" />
-              <rect x="82" y="26" width="16" height="16" rx="4" />
-            </g>
-            <circle cx="120" cy="34" r="7" fill="#fb7185" />
-          </svg>
+    <section id="games" class="games" aria-labelledby="games-title">
+      <div class="wrap">
+        <div class="games__head">
+          <h2 id="games-title">Four games. Pick your pace.</h2>
+          <p class="games__hint">A quick puzzle, a reflex test, or a few rounds against the computer.</p>
         </div>
-        <div class="card__body">
-          <div class="card__head">
-            <h2>Snake</h2>
-            <span class="pill">Wrap-around</span>
-          </div>
-          <p>Eat, grow and slip through the walls to the other side. Don't bite your own tail. Best score saved in this browser.</p>
-          <span class="btn">Play Snake</span>
-        </div>
-      </a>
 
-      <a class="card" href="./breakout/">
-        <div class="card__thumb">
-          <svg viewBox="0 0 160 100" role="img" aria-label="Breakout preview">
-            <rect width="160" height="100" rx="10" fill="#0b1120" />
-            <g>
-              <rect x="16" y="16" width="22" height="8" rx="2" fill="#fb7185" />
-              <rect x="42" y="16" width="22" height="8" rx="2" fill="#facc15" />
-              <rect x="68" y="16" width="22" height="8" rx="2" fill="#34d399" />
-              <rect x="94" y="16" width="22" height="8" rx="2" fill="#38bdf8" />
-              <rect x="120" y="16" width="24" height="8" rx="2" fill="#a78bfa" />
-              <rect x="16" y="28" width="22" height="8" rx="2" fill="#f43f5e" />
-              <rect x="42" y="28" width="22" height="8" rx="2" fill="#eab308" />
-              <rect x="68" y="28" width="22" height="8" rx="2" fill="#10b981" />
-              <rect x="94" y="28" width="22" height="8" rx="2" fill="#0ea5e9" />
-              <rect x="120" y="28" width="24" height="8" rx="2" fill="#8b5cf6" />
-            </g>
-            <circle cx="88" cy="60" r="5" fill="#38bdf8" />
-            <circle cx="88" cy="60" r="2.5" fill="#e6edf7" />
-            <rect x="58" y="80" width="44" height="7" rx="3.5" fill="#34d399" />
-          </svg>
+        <div class="games__grid">
+          <a class="game-card" href="./tic-tac-toe/" style="--dot: var(--coral)">
+            <div class="game-card__shot">
+              <img src="./src/shots/tictactoe.png" alt="Tic-Tac-Toe board with X and O marks" width="720" height="720" loading="lazy" />
+            </div>
+            <div class="game-card__body">
+              <div class="game-card__meta">
+                <span class="game-card__tag">vs AI</span>
+                <span class="game-card__num">01</span>
+              </div>
+              <h3>Tic-Tac-Toe</h3>
+              <p class="game-card__copy">You play X, the AI plays O with a soft spot for mistakes. Games are quick and your record is kept.</p>
+              <span class="game-card__cta">
+                Play Tic-Tac-Toe <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+              </span>
+            </div>
+          </a>
+
+          <a class="game-card" href="./snake/" style="--dot: var(--green)">
+            <div class="game-card__shot">
+              <img src="./src/shots/snake.png" alt="Snake game with a green snake and red food" width="720" height="720" loading="lazy" />
+            </div>
+            <div class="game-card__body">
+              <div class="game-card__meta">
+                <span class="game-card__tag">Wrap-around</span>
+                <span class="game-card__num">02</span>
+              </div>
+              <h3>Snake</h3>
+              <p class="game-card__copy">Eat, grow, and slip through the walls to the other side. Just don't bite your own tail.</p>
+              <span class="game-card__cta">
+                Play Snake <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+              </span>
+            </div>
+          </a>
+
+          <a class="game-card" href="./breakout/" style="--dot: var(--cyan)">
+            <div class="game-card__shot">
+              <img src="./src/shots/breakout.png" alt="Breakout bricks, ball and paddle" width="720" height="720" loading="lazy" />
+            </div>
+            <div class="game-card__body">
+              <div class="game-card__meta">
+                <span class="game-card__tag">Arcade</span>
+                <span class="game-card__num">03</span>
+              </div>
+              <h3>Breakout</h3>
+              <p class="game-card__copy">Keep the ball alive, clear every brick, and hang on as the pace picks up.</p>
+              <span class="game-card__cta">
+                Play Breakout <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+              </span>
+            </div>
+          </a>
+
+          <a class="game-card" href="./block-drop/" style="--dot: var(--amber)">
+            <div class="game-card__shot">
+              <img src="./src/shots/blockdrop.png" alt="Block Drop stack of colorful pieces" width="720" height="720" loading="lazy" />
+            </div>
+            <div class="game-card__body">
+              <div class="game-card__meta">
+                <span class="game-card__tag">Puzzle</span>
+                <span class="game-card__num">04</span>
+              </div>
+              <h3>Block Drop</h3>
+              <p class="game-card__copy">Stack falling pieces, complete full lines, and keep the stack from reaching the top.</p>
+              <span class="game-card__cta">
+                Play Block Drop <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+              </span>
+            </div>
+          </a>
         </div>
-        <div class="card__body">
-          <div class="card__head">
-            <h2>Breakout</h2>
-            <span class="pill">Arcade</span>
-          </div>
-          <p>Keep the ball alive and clear every brick. It speeds up as you go. Best score saved in this browser.</p>
-          <span class="btn">Play Breakout</span>
-        </div>
-      </a>
-      <a class="card" href="./block-drop/">
-        <div class="card__thumb">
-          <svg viewBox="0 0 160 100" role="img" aria-label="Block Drop preview">
-            <rect width="160" height="100" rx="10" fill="#0b1120" />
-            <g stroke="#1f2f4b" stroke-width="1">
-              <path d="M28 10V90M46 10V90M64 10V90M82 10V90M100 10V90M118 10V90M136 10V90" />
-              <path d="M10 26H150M10 42H150M10 58H150M10 74H150" />
-            </g>
-            <g>
-              <rect x="11" y="75" width="16" height="14" rx="2" fill="#34d399" />
-              <rect x="29" y="75" width="16" height="14" rx="2" fill="#34d399" />
-              <rect x="47" y="75" width="16" height="14" rx="2" fill="#fb7185" />
-              <rect x="65" y="75" width="16" height="14" rx="2" fill="#fb7185" />
-              <rect x="83" y="75" width="16" height="14" rx="2" fill="#38bdf8" />
-              <rect x="101" y="75" width="16" height="14" rx="2" fill="#38bdf8" />
-              <rect x="119" y="75" width="16" height="14" rx="2" fill="#38bdf8" />
-              <rect x="11" y="59" width="16" height="14" rx="2" fill="#a78bfa" />
-              <rect x="29" y="59" width="16" height="14" rx="2" fill="#a78bfa" />
-              <rect x="47" y="59" width="16" height="14" rx="2" fill="#facc15" />
-              <rect x="65" y="59" width="16" height="14" rx="2" fill="#facc15" />
-              <rect x="83" y="59" width="16" height="14" rx="2" fill="#fb923c" />
-            </g>
-            <g fill="#38bdf8">
-              <rect x="56" y="27" width="16" height="14" rx="2" />
-              <rect x="38" y="43" width="16" height="14" rx="2" />
-              <rect x="56" y="43" width="16" height="14" rx="2" />
-              <rect x="74" y="43" width="16" height="14" rx="2" />
-            </g>
-          </svg>
-        </div>
-        <div class="card__body">
-          <div class="card__head">
-            <h2>Block Drop</h2>
-            <span class="pill">Puzzle</span>
-          </div>
-          <p>Stack the falling pieces and clear full lines. It speeds up as you go. Best score saved in this browser.</p>
-          <span class="btn">Play Block Drop</span>
-        </div>
-      </a>
+      </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>Scores and records stay in your browser.</p>
-    <p class="tiny muted">Four classics. No installs.</p>
+  <footer id="about" class="closing">
+    <div class="wrap">
+      <div class="closing__top">
+        <div class="closing__copy">
+          <h2>No installs. No sign-ups.</h2>
+          <p>Open a game, play a round, close the tab. Scores and records stay in your browser.</p>
+          <a class="btn btn--primary btn--lg" href="#games">
+            Back to the games <span class="btn__arrow" aria-hidden="true">&uarr;</span>
+          </a>
+        </div>
+        <div class="closing__mark" aria-hidden="true">
+          <img src="./src/logo-mark.png" alt="" width="512" height="512" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="footer">
+        <a class="brand brand--footer" href="./" aria-label="Arcade Classic home">
+          <img class="brand__logo" src="./src/logo-mark.png" alt="" width="36" height="36" loading="lazy" />
+          <span class="brand__name">ARCADE<span class="brand__slash">/</span>CLASSIC</span>
+        </a>
+        <nav class="footer__links" aria-label="Games">
+          <a href="./tic-tac-toe/">Tic-Tac-Toe</a>
+          <a href="./snake/">Snake</a>
+          <a href="./breakout/">Breakout</a>
+          <a href="./block-drop/">Block Drop</a>
+        </nav>
+        <p class="footer__note">Scores stay in this browser.</p>
+      </div>
+    </div>
   </footer>
 
   <noscript>

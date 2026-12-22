@@ -72,6 +72,9 @@ src/game.js                game-page lifecycle: boot, switch, frames, errors
 src/home.js                points the GitHub link at your repo
 src/controls.js            keyboard / touch / canvas taps -> actions
 src/site.css               shared styling for the home and game pages
+src/game_logo.jpeg         original joystick logo artwork
+src/logo-mark.png          cropped square logo used in headers, hero and favicon
+src/shots/                 public in-game captures used on the home cards
 python/boot.py             entry point imported inside Pyodide
 python/arcade/             engine: App, BaseScene, InputQueue, FixedStep, storage
 python/games/snake/        logic.py (pure) + scene.py (pygame)
