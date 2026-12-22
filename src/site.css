@@ -407,7 +407,9 @@ main {
 .tbtn--right { grid-column: 3; grid-row: 2; }
 
 .tbtn--wide { width: 76px; font-size: 1.2rem; }
-.tbtn--launch {
+.tbtn--rotate { font-size: 1.45rem; }
+.tbtn--launch,
+.tbtn--drop {
   width: 120px;
   font-family: var(--sans);
   font-size: 0.9rem;
@@ -439,6 +441,7 @@ main {
 @media (pointer: coarse) {
   body[data-game="snake"] .touch,
   body[data-game="breakout"] .touch,
+  body[data-game="blockdrop"] .touch,
   body[data-game="twenty48"] .touch { display: flex; }
 }
 

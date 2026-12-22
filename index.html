@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Play Tic-Tac-Toe against a sharp AI, Snake with wrap-around walls, and Breakout. Three classics, free in your browser." />
+  <meta name="description" content="Play Tic-Tac-Toe against a sharp AI, Snake with wrap-around walls, Breakout, and Block Drop. Four classics, free in your browser." />
   <meta name="theme-color" content="#0b1120" />
-  <title>Arcade / Classic — Play Tic-Tac-Toe, Snake and Breakout</title>
+  <title>Arcade / Classic — Play Tic-Tac-Toe, Snake, Breakout and Block Drop</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1120'/%3E%3Crect x='7' y='9' width='5' height='5' rx='1' fill='%2334d399'/%3E%3Crect x='14' y='9' width='5' height='5' rx='1' fill='%2334d399'/%3E%3Crect x='14' y='16' width='5' height='5' rx='1' fill='%2334d399'/%3E%3Crect x='21' y='16' width='5' height='5' rx='1' fill='%23fb7185'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./src/site.css" />
 </head>
@@ -23,12 +23,13 @@
 
   <main id="top">
     <section class="hero">
-      <p class="eyebrow">Three classics, ready to play</p>
+      <p class="eyebrow">Four classics, ready to play</p>
       <h1>Take a break.<br /><em>Play a classic.</em></h1>
       <p class="lede">
         Tic-Tac-Toe against a cunning opponent with a playful streak, Snake with
-        wrap-around walls, and Breakout for a quick reflex test. No installs,
-        no sign-ups — pick one and jump in.
+        wrap-around walls, Breakout for a quick reflex test, and Block Drop when
+        you want to think a few moves ahead. No installs, no sign-ups — pick one
+        and jump in.
       </p>
     </section>
 
@@ -125,12 +126,51 @@
           <span class="btn">Play Breakout</span>
         </div>
       </a>
+      <a class="card" href="./block-drop/">
+        <div class="card__thumb">
+          <svg viewBox="0 0 160 100" role="img" aria-label="Block Drop preview">
+            <rect width="160" height="100" rx="10" fill="#0b1120" />
+            <g stroke="#1f2f4b" stroke-width="1">
+              <path d="M28 10V90M46 10V90M64 10V90M82 10V90M100 10V90M118 10V90M136 10V90" />
+              <path d="M10 26H150M10 42H150M10 58H150M10 74H150" />
+            </g>
+            <g>
+              <rect x="11" y="75" width="16" height="14" rx="2" fill="#34d399" />
+              <rect x="29" y="75" width="16" height="14" rx="2" fill="#34d399" />
+              <rect x="47" y="75" width="16" height="14" rx="2" fill="#fb7185" />
+              <rect x="65" y="75" width="16" height="14" rx="2" fill="#fb7185" />
+              <rect x="83" y="75" width="16" height="14" rx="2" fill="#38bdf8" />
+              <rect x="101" y="75" width="16" height="14" rx="2" fill="#38bdf8" />
+              <rect x="119" y="75" width="16" height="14" rx="2" fill="#38bdf8" />
+              <rect x="11" y="59" width="16" height="14" rx="2" fill="#a78bfa" />
+              <rect x="29" y="59" width="16" height="14" rx="2" fill="#a78bfa" />
+              <rect x="47" y="59" width="16" height="14" rx="2" fill="#facc15" />
+              <rect x="65" y="59" width="16" height="14" rx="2" fill="#facc15" />
+              <rect x="83" y="59" width="16" height="14" rx="2" fill="#fb923c" />
+            </g>
+            <g fill="#38bdf8">
+              <rect x="56" y="27" width="16" height="14" rx="2" />
+              <rect x="38" y="43" width="16" height="14" rx="2" />
+              <rect x="56" y="43" width="16" height="14" rx="2" />
+              <rect x="74" y="43" width="16" height="14" rx="2" />
+            </g>
+          </svg>
+        </div>
+        <div class="card__body">
+          <div class="card__head">
+            <h2>Block Drop</h2>
+            <span class="pill">Puzzle</span>
+          </div>
+          <p>Stack the falling pieces and clear full lines. It speeds up as you go. Best score saved in this browser.</p>
+          <span class="btn">Play Block Drop</span>
+        </div>
+      </a>
     </section>
   </main>
 
   <footer class="footer">
     <p>Scores and records stay in your browser.</p>
-    <p class="tiny muted">Three classics. No installs.</p>
+    <p class="tiny muted">Four classics. No installs.</p>
   </footer>
 
   <noscript>

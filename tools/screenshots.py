@@ -2,9 +2,9 @@
 
     python tools/screenshots.py
 
-Writes screenshots/snake.png, screenshots/tictactoe.png, screenshots/breakout.png
-and screenshots/2048.png. The scenes are real, only the state is curated so the
-boards do not look empty.
+Writes screenshots/snake.png, screenshots/tictactoe.png, screenshots/breakout.png,
+screenshots/blockdrop.png and screenshots/2048.png. The scenes are real, only
+the state is curated so the boards do not look empty.
 """
 
 from __future__ import annotations
@@ -33,6 +33,8 @@ from games.twenty48.scene import build_scene as build_2048  # noqa: E402
 from games.breakout import logic as breakout  # noqa: E402
 from games.breakout.constants import COLS as BREAKOUT_COLS, ROWS as BREAKOUT_ROWS  # noqa: E402
 from games.breakout.scene import build_scene as build_breakout  # noqa: E402
+from games.blockdrop import logic as blockdrop  # noqa: E402
+from games.blockdrop.scene import build_scene as build_blockdrop  # noqa: E402
 
 
 def tictactoe_shot(fonts: Fonts) -> pygame.Surface:
@@ -77,6 +79,44 @@ def breakout_shot(fonts: Fonts) -> pygame.Surface:
     )
     scene.best = 4120
     scene.time = 0.35
+
+    scene.draw(surface)
+    return surface
+
+
+def blockdrop_shot(fonts: Fonts) -> pygame.Surface:
+    surface = pygame.Surface((720, 720))
+    scene = build_blockdrop(surface, fonts, HighScores())
+
+    board = [blockdrop.EMPTY] * (blockdrop.COLS * blockdrop.ROWS)
+
+    def put(row: int, column: int, kind: int) -> None:
+        board[row * blockdrop.COLS + column] = kind + 1
+
+    for column in range(8):
+        put(19, column, (4, 4, 2, 2, 6, 0, 0, 0)[column])
+    for column, kind in enumerate((3, 3, 5, 1, 1, 0, 0)):
+        put(18, column, kind)
+    for column, kind in enumerate((4, 4, 2)):
+        put(17, column, kind)
+    put(18, 7, 5)
+    put(17, 7, 1)
+    put(16, 0, 6)
+
+    scene.state = blockdrop.State(
+        board=tuple(board),
+        kind=2,
+        rotation=0,
+        x=3,
+        y=10,
+        bag=(6, 0, 1, 3, 5, 4, 2),
+        next_kind=6,
+        score=2480,
+        lines=14,
+        level=2,
+    )
+    scene.best = 5120
+    scene.time = 0.4
 
     scene.draw(surface)
     return surface
@@ -138,11 +178,13 @@ def main() -> None:
     pygame.image.save(tictactoe_shot(fonts), OUT / "tictactoe.png")
     pygame.image.save(snake_shot(fonts), OUT / "snake.png")
     pygame.image.save(breakout_shot(fonts), OUT / "breakout.png")
+    pygame.image.save(blockdrop_shot(fonts), OUT / "blockdrop.png")
     pygame.image.save(game2048_shot(fonts), OUT / "2048.png")
     pygame.display.quit()
     print(f"wrote {OUT / 'tictactoe.png'}")
     print(f"wrote {OUT / 'snake.png'}")
     print(f"wrote {OUT / 'breakout.png'}")
+    print(f"wrote {OUT / 'blockdrop.png'}")
     print(f"wrote {OUT / '2048.png'}")
 
 

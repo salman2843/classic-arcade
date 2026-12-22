@@ -28,6 +28,8 @@ from games.twenty48 import logic as game2048
 from games.twenty48.scene import build_scene as build_2048
 from games.breakout import logic as breakout
 from games.breakout.scene import build_scene as build_breakout
+from games.blockdrop import logic as blockdrop
+from games.blockdrop.scene import build_scene as build_blockdrop
 
 
 @pytest.fixture(scope="module")
@@ -200,4 +202,43 @@ def test_breakout_serves_scores_and_restarts(screen, fonts):
     assert not scene.state.launched
     assert scene.state.score == 0
     assert scene.state.lives > 0
+    scene.draw(screen)
+
+def test_blockdrop_moves_rotates_drops_and_restarts(screen, fonts):
+    scene = build_blockdrop(screen, fonts, HighScores())
+    scene.draw(screen)
+
+    start_y = scene.state.y
+    scene.update(0.9)
+    assert scene.state.y > start_y
+
+    before_x = scene.state.x
+    scene.handle_action(Action.LEFT)
+    assert scene.state.x < before_x
+
+    before_rotation = scene.state.rotation
+    scene.handle_action(Action.UP)
+    assert scene.state.rotation == (before_rotation + 1) % 4
+
+    before_y = scene.state.y
+    scene.handle_action(Action.DOWN)
+    assert scene.state.y > before_y
+
+    scene.handle_action(Action.ACTION)
+    assert scene.state.score > 0
+    assert sum(cell != blockdrop.EMPTY for cell in scene.state.board) == 4
+    scene.draw(screen)
+
+    scene.state = replace(scene.state, score=777, over=True)
+    scene._end_round()
+    assert scene.finished
+    assert scene.best >= 777
+    scene.draw(screen)
+
+    scene.update(0.6)
+    scene.pointer_down(360, 360)
+    assert not scene.finished
+    assert not scene.state.over
+    assert scene.state.score == 0
+    assert sum(cell != blockdrop.EMPTY for cell in scene.state.board) == 0
     scene.draw(screen)

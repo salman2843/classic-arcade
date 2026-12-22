@@ -7,10 +7,11 @@ file is the map of what runs where and what each main function does.
 
 | URL | File | Purpose |
 |---|---|---|
-| `/` | `index.html` | Landing page: hero and three game cards. No runtime download. |
+| `/` | `index.html` | Landing page: hero and four game cards. No runtime download. |
 | `/snake/` | `snake/index.html` | Standalone Snake page. |
 | `/tic-tac-toe/` | `tic-tac-toe/index.html` | Standalone Tic-Tac-Toe page. |
 | `/breakout/` | `breakout/index.html` | Standalone Breakout page. |
+| `/block-drop/` | `block-drop/index.html` | Standalone Block Drop page. |
 
 The pages are plain static files, not a single-page app. A card is a normal
 link, the browser back button works, and each game page has an “All games” link
@@ -28,7 +29,7 @@ three things.
 
 | Layer | Files | Runs where |
 |---|---|---|
-| Page shell (HTML/CSS) | `index.html`, `snake/index.html`, `tic-tac-toe/index.html`, `breakout/index.html`, `src/site.css` | Browser DOM |
+| Page shell (HTML/CSS) | `index.html`, `snake/index.html`, `tic-tac-toe/index.html`, `breakout/index.html`, `block-drop/index.html`, `src/site.css` | Browser DOM |
 | Loader and frame driver | `src/loader.js`, `src/game.js` | Browser JS |
 | Home page setup | `src/home.js` | Browser JS |
 | Input | `src/controls.js` | Browser JS |
@@ -180,10 +181,12 @@ us call `preventDefault()` (so arrows don't scroll the page), handle touch
 buttons through the identical path, and avoid focus quirks. `pygame.event.pump()`
 is still called each frame to keep SDL's window/event machinery healthy.
 
-Held directions are special: `controls.js` repeats them every 60 ms while a key
-or button is down and sends `halt` when the last one is released. Snake ignores
-the duplicate turns and the halt; Breakout uses them for smooth paddle movement
-that stops the moment the player lets go.
+Held directions are special: `controls.js` repeats left, right and down every
+60 ms while a key or button is down and sends `halt` when the last one is
+released. Snake ignores the duplicate turns and the halt; Breakout uses them for
+smooth paddle movement that stops the moment the player lets go; Block Drop uses
+them to slide pieces and soft-drop. Up is not repeated because it rotates Block
+Drop pieces once per press.
 
 Escape is special: `game.js` intercepts it and navigates home instead of sending
 it to Python.
@@ -198,7 +201,9 @@ Two clocks are in play:
   `max(0.065, 0.135 - 0.0005 × score)` seconds per grid move. Tic-Tac-Toe is
   turn-based: the 0.45 s AI delay and player input are the only things that
   advance it. Breakout integrates the ball every rendered frame with `dt` capped
-  at 0.05 s, and uses neither `FixedStep` nor a tick clock.
+  at 0.05 s, and uses neither `FixedStep` nor a tick clock. Block Drop advances
+  gravity on its own timer at `gravity_interval(level)` seconds per row, capped
+  at four automatic steps per frame.
 
 `FixedStep.advance` accumulates real `dt` (capped at 0.25 s), subtracts whole
 intervals (at most 8 per frame), and returns the tick count. The leftover time is
@@ -279,6 +284,27 @@ The scene keeps only presentation state: a short steering window
 (`STEER_WINDOW`), the best score, and the new-best flag. `Action.HALT` clears the
 window the instant a held direction is released.
 
+## Block Drop: pieces, lock and 7-bag
+
+Tetrominoes are 4 × 4 matrices; `SHAPES` is generated once at import by rotating
+each matrix clockwise. `State` stores only `kind`, `rotation`, `x` and `y`, so
+movement and collision stay cheap and easy to test.
+
+- `collides` rejects walls, the floor and settled cells. `try_move` returns the
+  same state on a collision, so held input cannot push a piece through anything.
+- `rotate` tries small wall kicks (`±1`, `±2` columns, then one row up) before
+  refusing to turn.
+- `gravity` steps down or calls `lock`; `soft_drop` does the same but scores one
+  point per row, and `hard_drop` slams to `ghost_y` for two points per row.
+- `lock` writes the piece into the board, calls `clear_lines`, adds
+  `LINE_SCORES[cleared] × level`, raises the level every ten lines, and spawns
+  from a shuffled 7-bag. The bag is refilled and reshuffled when empty.
+- `_spawn` sets `over` when the new piece overlaps the board. The scene records
+  the best score once and draws the game-over card.
+
+`clear_lines` is separate and pure: it keeps every row that still has a gap,
+counts the missing rows and prepends that many empty rows.
+
 ## Determinism and tests
 
 Every rule module takes its randomness as an argument:
@@ -296,7 +322,8 @@ That is what makes these tests meaningful:
 | `tests/test_tictactoe_ai.py` | Perfect play draws from the empty board; the AI takes wins, blocks losses, never loses in 120 perfect-vs-random games, has varied friendly openings, and lets a perfect player win some games. |
 | `tests/test_2048_logic.py` | Seeded openings, one-merge-per-pair, all four directions, spawn-only-on-change, dead-board detection. |
 | `tests/test_breakout_logic.py` | Wall/paddle/brick bounces, one-brick-per-hit scoring, life loss, game over, level clear and refill. |
-| `tests/test_scenes.py` | Every draw call and the real input pipeline, headless (`SDL_VIDEODRIVER=dummy`), including self-collision, both sides of a wrap, a Breakout serve, and a restart. |
+| `tests/test_blockdrop_logic.py` | 7-bag contents, wall collision, rotation and kicks, soft/hard drop scoring, line clears, level-up, blocked spawn game over. |
+| `tests/test_scenes.py` | Every draw call and the real input pipeline, headless (`SDL_VIDEODRIVER=dummy`), including self-collision, both sides of a wrap, a Breakout serve, a Block Drop drop/restart, and a Tic-Tac-Toe round. |
 | `tests/test_engine.py` | Queue bounds, fixed-step math, score persistence. |
 
 Run them with:
@@ -367,7 +394,7 @@ Notes:
 | Change deployed but behaviour is old | Bump `manifest.json` → `version`, hard-reload once. |
 | “The game stopped” overlay with a traceback | A Python exception escaped a frame; the overlay prints the traceback. The loop stops instead of freezing the tab. |
 | Page feels frozen while a game loads | Expected on first boot (runtime download). Progress is shown in the overlay. |
-| Touch controls missing | They only appear for Snake, Breakout and the parked 2048 page on coarse pointers; desktop uses the keyboard. |
+| Touch controls missing | They only appear for Snake, Breakout, Block Drop and the parked 2048 page on coarse pointers; desktop uses the keyboard. |
 | No sound | Not implemented yet; initialize `pygame.mixer` after a user gesture when adding it. |
 
 ## Known limits

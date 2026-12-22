@@ -1,6 +1,6 @@
 # Arcade / Classic
 
-Three arcade classics — Tic-Tac-Toe, Snake and Breakout — built with
+Four arcade classics — Tic-Tac-Toe, Snake, Breakout and Block Drop — built with
 **pygame-ce** and running entirely in the browser through **Pyodide** (CPython
 compiled to WebAssembly). Plain static hosting on GitHub Pages — no backend, no
 database, no build step for the games.
@@ -13,15 +13,17 @@ database, no build step for the games.
   → https://salman2843.github.io/classic-arcade/snake/
 - **Breakout** — keep the ball alive and clear every brick.
   → https://salman2843.github.io/classic-arcade/breakout/
+- **Block Drop** — stack falling pieces, clear lines and chase a high score.
+  → https://salman2843.github.io/classic-arcade/block-drop/
 
 Scores and win/loss records are stored in the browser (`localStorage`), so there
 is nothing to sign up for and no server to run.
 
-| Tic-Tac-Toe | Snake | Breakout |
-|---|---|---|
-| ![Tic-Tac-Toe, diagonal win](screenshots/tictactoe.png) | ![Snake crossing the wrap seam](screenshots/snake.png) | ![Breakout part-way through a level](screenshots/breakout.png) |
+| Tic-Tac-Toe | Snake | Breakout | Block Drop |
+|---|---|---|---|
+| ![Tic-Tac-Toe, diagonal win](screenshots/tictactoe.png) | ![Snake crossing the wrap seam](screenshots/snake.png) | ![Breakout part-way through a level](screenshots/breakout.png) | ![Block Drop mid-game](screenshots/blockdrop.png) |
 
-All three images are rendered from the real pygame scenes by
+All four images are rendered from the real pygame scenes by
 `tools/screenshots.py` (`SDL_VIDEODRIVER=dummy`), so they double as a visual
 smoke test.
 
@@ -33,6 +35,7 @@ smoke test.
 | `/snake/` | `snake/index.html` | Yes, on page load |
 | `/tic-tac-toe/` | `tic-tac-toe/index.html` | Yes, on page load |
 | `/breakout/` | `breakout/index.html` | Yes, on page load |
+| `/block-drop/` | `block-drop/index.html` | Yes, on page load |
 
 Each game page is standalone: it boots the runtime, starts its one game, and
 shows an **All games** link back to `/`. The landing page only links to the game
@@ -58,10 +61,11 @@ More detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 ## Layout
 
 ```text
-index.html                 landing page: hero + three game cards
+index.html                 landing page: hero + four game cards
 snake/index.html           standalone Snake page
 tic-tac-toe/index.html     standalone Tic-Tac-Toe page
 breakout/index.html        standalone Breakout page
+block-drop/index.html      standalone Block Drop page
 2048/index.html            parked 2048 page (not published)
 src/loader.js              Pyodide boot, module loading, rAF frame loop
 src/game.js                game-page lifecycle: boot, switch, frames, errors
@@ -73,6 +77,7 @@ python/arcade/             engine: App, BaseScene, InputQueue, FixedStep, storag
 python/games/snake/        logic.py (pure) + scene.py (pygame)
 python/games/tictactoe/    logic.py + ai.py (pure) + scene.py (pygame)
 python/games/breakout/     logic.py (pure) + scene.py (pygame)
+python/games/blockdrop/    logic.py (pure) + scene.py (pygame)
 python/games/twenty48/     parked 2048: logic.py (pure) + scene.py (pygame)
 tests/                     pytest: rules, AI, headless scene smoke tests
 docs/                      developer notes (kept in the repo, not on the site)
@@ -104,9 +109,10 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-76 tests cover the rules, the minimax AI, Breakout physics, the input queue,
-fixed-step timing, score persistence, and every draw call in all four scenes
-(headless SDL). The parked 2048 scene is still covered.
+88 tests cover the rules, the minimax AI, Breakout physics, Block Drop line
+clears and rotations, the input queue, fixed-step timing, score persistence, and
+every draw call in all five scenes (headless SDL). The parked 2048 scene is
+still covered.
 
 ### Desktop and screenshots
 
@@ -115,6 +121,7 @@ fixed-step timing, score persistence, and every draw call in all four scenes
 .\.venv\Scripts\python.exe tools\dev_run.py snake
 .\.venv\Scripts\python.exe tools\dev_run.py tictactoe
 .\.venv\Scripts\python.exe tools\dev_run.py breakout
+.\.venv\Scripts\python.exe tools\dev_run.py blockdrop
 .\.venv\Scripts\python.exe tools\dev_run.py twenty48   # parked game
 
 # re-render screenshots/ from the real scenes (headless)
@@ -131,7 +138,7 @@ Deployment is fully automated by
 2. Run `pytest -q`. A failing test stops the deploy.
 3. Stage only the runtime files into `_site/`:
    `index.html`, `manifest.json`, `src/`, `python/`, `snake/`,
-   `tic-tac-toe/`, `breakout/`, plus `.nojekyll`.
+   `tic-tac-toe/`, `breakout/`, `block-drop/`, plus `.nojekyll`.
 4. Configure Pages (the workflow asks GitHub to create the Pages site if it does
    not exist yet).
 5. Upload `_site/` as the Pages artifact and deploy it.
@@ -163,6 +170,7 @@ it; then use **Re-run all jobs** on the failed run.
 - https://salman2843.github.io/classic-arcade/snake/
 - https://salman2843.github.io/classic-arcade/tic-tac-toe/
 - https://salman2843.github.io/classic-arcade/breakout/
+- https://salman2843.github.io/classic-arcade/block-drop/
 
 All paths are relative, so the same files work at
 `username.github.io` or `username.github.io/repo-name/` without changes.
@@ -186,4 +194,5 @@ All paths are relative, so the same files work at
 - [`docs/games/snake.md`](docs/games/snake.md) — rules, wrap-around, animation.
 - [`docs/games/tictactoe.md`](docs/games/tictactoe.md) — rules and minimax AI.
 - [`docs/games/breakout.md`](docs/games/breakout.md) — ball physics, collisions, levels.
+- [`docs/games/blockdrop.md`](docs/games/blockdrop.md) — tetrominoes, rotation, line clears.
 - [`docs/games/2048.md`](docs/games/2048.md) — board transforms and merges (parked).

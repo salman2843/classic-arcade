@@ -2,8 +2,10 @@
 // same string actions ("left", "pause", …) inside Python's InputQueue.
 //
 // Directional inputs repeat while held, which is what makes the Breakout paddle
-// glide. Releasing them sends "halt" so the paddle stops immediately; turn-based
-// games simply ignore both the repeats and the halt.
+// glide and Block Drop pieces slide. Releasing them sends "halt" so the paddle
+// stops immediately; turn-based games simply ignore both the repeats and the
+// halt. Up is deliberately not repeated: it rotates Block Drop pieces once per
+// key press.
 
 import { pointerDown } from "./loader.js";
 
@@ -23,7 +25,7 @@ const KEY_ACTIONS = {
   escape: "escape",
 };
 
-const HOLD_ACTIONS = new Set(["left", "right", "up", "down"]);
+const HOLD_ACTIONS = new Set(["left", "right", "down"]);
 const REPEAT_MS = 60;
 
 let send = null;
